@@ -15,6 +15,7 @@ from sklearn.metrics import (
 
 from shared_utils.enrichment import generate_enriched_text
 from shared_utils.compact_enrichment import generate_compact_enriched_text
+from shared_utils.e4_enrichment import generate_e4_enriched_text
 
 
 # ==========================================
@@ -59,6 +60,15 @@ def load_dataset():
                         f"Missing field '{field}' at line {line_number}"
                     )
 
+            if not isinstance(record["text"], str) or not record["text"].strip():
+                raise ValueError(f"Invalid text at line {line_number}")
+
+            if not isinstance(record["gold_labels"], list) or not record["gold_labels"]:
+                raise ValueError(f"Invalid gold_labels at line {line_number}")
+
+            if record["split"] not in ["validation", "test"]:
+                raise ValueError(f"Invalid split at line {line_number}")
+
             records.append(record)
 
     if not records:
@@ -95,7 +105,6 @@ def classify_all_labels(text):
 
     output = classifier(text)
 
-    # Handle nested pipeline output
     if output and isinstance(output[0], list):
         output = output[0]
 
@@ -113,7 +122,7 @@ def classify_all_labels(text):
 
 
 # ==========================================
-# CREATE E1, E2 AND E3 INPUTS
+# CREATE E1, E2, E3 AND E4 INPUTS
 # ==========================================
 
 def generate_experiment_inputs(text):
@@ -129,10 +138,15 @@ def generate_experiment_inputs(text):
     e3_result = generate_compact_enriched_text(text)
     e3 = e3_result["compact_enriched_text"]
 
+    # E4: Compact enrichment with preserved meanings
+    e4_result = generate_e4_enriched_text(text)
+    e4 = e4_result["e4_enriched_text"]
+
     return {
         "E1_original": e1,
         "E2_detailed": e2,
-        "E3_compact": e3
+        "E3_compact": e3,
+        "E4_preserved_context": e4
     }
 
 
@@ -160,7 +174,6 @@ def run_experiments(records):
 
             scores = classify_all_labels(input_text)
 
-            # Establish a consistent label order
             if labels is None:
                 labels = sorted(scores.keys())
 
@@ -205,6 +218,13 @@ def calculate_metrics(score_rows, labels):
     summary_rows = []
     per_label_rows = []
 
+    approaches = [
+        "E1_original",
+        "E2_detailed",
+        "E3_compact",
+        "E4_preserved_context"
+    ]
+
     for split in ["validation", "test"]:
 
         split_df = df[df["split"] == split]
@@ -212,11 +232,7 @@ def calculate_metrics(score_rows, labels):
         if split_df.empty:
             continue
 
-        for approach in [
-            "E1_original",
-            "E2_detailed",
-            "E3_compact"
-        ]:
+        for approach in approaches:
 
             approach_df = split_df[
                 split_df["approach"] == approach
@@ -232,8 +248,8 @@ def calculate_metrics(score_rows, labels):
                 for value in approach_df["predicted_labels"]
             ]
 
-            # Check that every reference label exists
             for example_labels in y_true_labels:
+
                 unknown = set(example_labels) - set(labels)
 
                 if unknown:
@@ -281,7 +297,6 @@ def calculate_metrics(score_rows, labels):
                 "hamming_loss": hamming
             })
 
-            # Individual emotion metrics
             report = classification_report(
                 y_true,
                 y_pred,
@@ -325,7 +340,7 @@ def main():
         sum(r["split"] == "test" for r in records)
     )
 
-    print("\nRunning E1, E2 and E3...")
+    print("\nRunning E1, E2, E3 and E4...")
 
     score_rows, labels = run_experiments(records)
 
@@ -336,7 +351,6 @@ def main():
         labels
     )
 
-    # Save complete results
     pd.DataFrame(score_rows).to_csv(
         SCORE_OUTPUT,
         index=False,

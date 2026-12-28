@@ -49,7 +49,7 @@ If no meaning has supporting evidence, or two are tied, the term is marked **amb
 
 ### Evaluation
 
-`evaluation.py` compares four versions of the input:
+`evaluation/emotion/evaluate_emotion.py` compares four versions of the input:
 
 | Version | Input to the model |
 | --- | --- |
@@ -140,12 +140,13 @@ TextMind-ML/
 ├── emotion_module/
 │   └── emotion_model.py          # detect_emotions()
 ├── sentiment_module/
-│   ├── sentiment_model.py        # detect_sentiment(), explain_sentiment()
-│   ├── evaluate_aspects.py       # SemEval evaluation
-│   ├── analyze.py                # Confidence intervals and error analysis
-│   └── eval_*.json               # Saved results
+│   └── sentiment_model.py        # detect_sentiment(), explain_sentiment()
 ├── toxicity_module/
 │   └── toxicity_model.py         # detect_toxicity()
+├── neuroticism_module/
+│   ├── neuroticism_model.py      # predict_neuroticism()
+│   ├── neurotic_model.pkl        # Trained classifier
+│   └── mpnet_embedder/           # Sentence embedding model
 ├── shared_utils/
 │   ├── slang_mapper.py
 │   ├── emoji_mapper.py
@@ -153,14 +154,24 @@ TextMind-ML/
 │   ├── enrichment.py             # E2: detailed
 │   ├── compact_enrichment.py     # E3: compact
 │   ├── e4_enrichment.py          # E4
+│   ├── preprocessing.py
 │   └── mappings/                 # Slang, emoji, and context rule JSON files
+├── evaluation/
+│   ├── emotion/
+│   │   ├── evaluate_emotion.py   # Emotion evaluation (E1 to E4)
+│   │   ├── data/                 # evaluation_dataset.jsonl, 200 labelled examples
+│   │   └── results/              # Saved CSV results
+│   └── sentiment_aspects/
+│       ├── evaluate_aspects.py   # SemEval evaluation
+│       ├── analyze_results.py    # Confidence intervals and error analysis
+│       ├── data/                 # SemEval-2014 XML files
+│       └── results/              # Saved eval_*.json results
+├── tests/
+│   ├── modules/                  # Emotion, sentiment, toxicity, neuroticism
+│   └── shared_utils/             # Preprocessing, slang, emoji, context, enrichment
 ├── explainability.py             # Word-level explanations
-├── evaluation.py                 # Emotion evaluation
-├── evaluation_dataset.jsonl      # 200 labelled examples
 └── ml_api.py                     # JSON API
 ```
-
-The repository also contains other components of the wider TextMind project, which this README does not cover.
 
 ---
 
@@ -215,27 +226,40 @@ explain("emotion", "I am worried about tomorrow.")   # or "sentiment", "toxicity
 
 | Endpoint | Returns |
 | --- | --- |
+| `/api/analyze` | Neuroticism prediction |
 | `/api/analyze/emotion` | Top 3 emotions and the context used |
 | `/api/analyze/sentiment` | Positive or negative label with score |
 | `/api/analyze/toxicity` | Toxicity scores and sarcasm signal |
 | `/api/explain/sentiment` | Aspect-level sentiment explanation |
 | `/api/explain/emotion`, `/api/explain/toxicity` | Word-level explanation |
 
-The API file also loads other TextMind components, so it needs their dependencies and model files to start. The Python functions above do not.
+`/api/health` (`GET`) returns the service status.
 
 ### Reproduce the evaluations
 
+Run these from the project root:
+
 ```bash
-# Emotion: overwrites the saved evaluation CSV files
-python evaluation.py
+# Emotion: overwrites the saved CSV files in evaluation/emotion/results/
+python -m evaluation.emotion.evaluate_emotion
 
 # Sentiment: confidence intervals from saved results
-cd sentiment_module
-python analyze.py eval_heldout.json
+python -m evaluation.sentiment_aspects.analyze_results evaluation/sentiment_aspects/results/eval_heldout.json
 
 # Sentiment: full run on mixed-opinion sentences (SHAP is slow)
-python evaluate_aspects.py --data Restaurants_Train_v2.xml --mixed_only --limit 100 --out my_results.json
+python -m evaluation.sentiment_aspects.evaluate_aspects --data evaluation/sentiment_aspects/data/Restaurants_Train_v2.xml --mixed_only --limit 100 --out my_results.json
 ```
+
+### Run the tests
+
+Tests are standalone scripts. Run them from the project root, writing the path with dots and without `.py`:
+
+```bash
+python -m tests.modules.test_emotion_pipeline
+python -m tests.shared_utils.test_mapping_validation
+```
+
+Some scripts ask you to type a sentence.
 
 ---
 
