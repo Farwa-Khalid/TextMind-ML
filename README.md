@@ -1,8 +1,11 @@
 # TextMind ML
 
-Emotion, sentiment, and toxicity analysis for real-world text, including slang, emojis, mixed opinions, and sarcasm.
+Emotion, sentiment, toxicity, and neuroticism analysis for real-world text, including slang, emojis, mixed opinions, and sarcasm.
 
-TextMind ML starts from pretrained transformer models and adds its own processing and explanation layers around them. **No model was retrained.** The contribution is in what happens before the model (adding context), after it (explaining the result), and beside it (adding a second signal).
+TextMind ML builds on pretrained transformer models in two ways:
+
+* **Emotion, sentiment, and toxicity** use the pretrained models as released, **without retraining**. Our contribution is the layer around each one: adding context before the model, explaining the result after it, or adding a second signal beside it.
+* **Neuroticism** uses a fine-tuned embedding model and a classifier trained for this project.
 
 > **Note:** This is an academic project for educational and research use. It is not a medical or clinical diagnostic system.
 
@@ -15,6 +18,7 @@ TextMind ML starts from pretrained transformer models and adds its own processin
 | **Emotion** | `SamLowe/roberta-base-go_emotions` | Slang and emojis change meaning with context | A context layer that works out the likely meaning and adds it to the text before classification |
 | **Sentiment** | `distilbert-base-uncased-finetuned-sst-2-english` | One label per text hides mixed opinions | Aspect-level explanations that combine SHAP values with grammar analysis |
 | **Toxicity** | Detoxify (`original`) | Toxicity scores say nothing about sarcasm | A second irony model whose result is returned with the toxicity scores |
+| **Neuroticism** | MPNet sentence embeddings | A general embedding model does not predict neuroticism | A fine-tuned embedder with a trained Logistic Regression classifier |
 
 ---
 
@@ -127,9 +131,31 @@ The sarcasm result is a separate signal and does not change the toxicity scores.
 
 ---
 
+## 4. Neuroticism Module
+
+**Base model:** MPNet, which turns a text into a 768-number embedding that represents its meaning.
+
+### Our contribution: a trained classifier
+
+```text
+Text ──► Fine-tuned MPNet embedder ──► Logistic Regression classifier ──► Prediction with probabilities
+```
+
+| Output field | Meaning |
+| --- | --- |
+| `prediction` | `Neurotic` or `Non-Neurotic` |
+| `confidence` | Probability of the predicted class, in percent |
+| `neurotic_probability`, `non_neurotic_probability` | Probability of each class, in percent |
+
+The result describes language patterns in one piece of text. It is not a personality assessment or a diagnosis. Evaluation results for this module are not included in this repository.
+
+The embedder is too large for the repository, so it must be [downloaded separately](#download-the-neuroticism-embedder).
+
+---
+
 ## Word-Level Explanations
 
-`explainability.py` works with all three modules. It uses `transformers-interpret` to show which words pushed the base model **toward** or **away from** its predicted label, strongest first.
+`explainability.py` works with the emotion, sentiment, and toxicity models. It uses `transformers-interpret` to show which words pushed the base model **toward** or **away from** its predicted label, strongest first.
 
 ---
 
@@ -146,7 +172,7 @@ TextMind-ML/
 ├── neuroticism_module/
 │   ├── neuroticism_model.py      # predict_neuroticism()
 │   ├── neurotic_model.pkl        # Trained classifier
-│   └── mpnet_embedder/           # Sentence embedding model
+│   └── mpnet_embedder/           # NOT in the repository: see Installation
 ├── shared_utils/
 │   ├── slang_mapper.py
 │   ├── emoji_mapper.py
@@ -170,12 +196,16 @@ TextMind-ML/
 │   ├── modules/                  # Emotion, sentiment, toxicity, neuroticism
 │   └── shared_utils/             # Preprocessing, slang, emoji, context, enrichment
 ├── explainability.py             # Word-level explanations
-└── ml_api.py                     # JSON API
+├── ml_api.py                     # JSON API
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
 ## Installation
+
+### Set up the project
 
 ```bash
 git clone https://github.com/Farwa-Khalid/TextMind-ML.git
@@ -198,7 +228,29 @@ pip install pandas transformers-interpret
 python -m spacy download en_core_web_sm
 ```
 
-The pretrained models download on first use, so the first run needs an internet connection.
+The emotion, sentiment, and toxicity models download on first use, so the first run needs an internet connection.
+
+### Download the neuroticism embedder
+
+The neuroticism module and `ml_api.py` need this file. The other three modules work without it.
+
+1. Download **[mpnet_embedder.zip](https://github.com/Farwa-Khalid/TextMind-ML/releases/download/embedder-v1/mpnet_embedder.zip)** from the [`embedder-v1` release](https://github.com/Farwa-Khalid/TextMind-ML/releases/tag/embedder-v1) and save it in the project root.
+2. Extract it from the project root:
+
+   ```bash
+   python -m zipfile -e mpnet_embedder.zip neuroticism_module
+   ```
+
+3. Check that the files are in this location, then delete the zip:
+
+   ```text
+   neuroticism_module/
+   └── mpnet_embedder/
+       ├── config.json
+       ├── modules.json
+       ├── model.safetensors         # Model weights, about 438 MB
+       └── ...
+   ```
 
 ---
 
@@ -210,19 +262,27 @@ Run from the project root and pass in the raw text:
 from emotion_module.emotion_model import detect_emotions
 from sentiment_module.sentiment_model import detect_sentiment, explain_sentiment
 from toxicity_module.toxicity_model import detect_toxicity
+from neuroticism_module.neuroticism_model import predict_neuroticism   # needs the embedder
 from explainability import explain
 
 detect_emotions("Bro, that exam cooked me 💀😭")
 detect_sentiment("Service was slow, but the people were friendly.")
 explain_sentiment("Service was slow, but the people were friendly.")
 detect_toxicity("Wow, what a genius idea.")
+predict_neuroticism("I keep worrying about everything that could go wrong.")
 
 explain("emotion", "I am worried about tomorrow.")   # or "sentiment", "toxicity"
 ```
 
 ### API endpoints
 
-`ml_api.py` exposes the modules as `POST` endpoints that accept `{"text": "..."}`:
+Start the API after downloading the embedder. It runs at `http://127.0.0.1:5000`:
+
+```bash
+python ml_api.py
+```
+
+Each endpoint accepts a `POST` request with `{"text": "..."}`:
 
 | Endpoint | Returns |
 | --- | --- |
@@ -255,11 +315,16 @@ python -m evaluation.sentiment_aspects.evaluate_aspects --data evaluation/sentim
 Tests are standalone scripts. Run them from the project root, writing the path with dots and without `.py`:
 
 ```bash
-python -m tests.modules.test_emotion_pipeline
+# Slang, emoji, and context processing
 python -m tests.shared_utils.test_mapping_validation
+python -m tests.shared_utils.test_compact_enrichment
+python -m tests.shared_utils.test_context_processor
+
+# Neuroticism (needs the embedder)
+python -m tests.modules.test_neuroticism
 ```
 
-Some scripts ask you to type a sentence.
+`test_context_processor` asks you to type a sentence.
 
 ---
 
@@ -270,7 +335,7 @@ Some scripts ask you to type a sentence.
 * Aspect detection depends on spaCy's grammar parsing and can miss unusual sentences.
 * All modules are designed for English text.
 * Pretrained models can carry bias from their training data. A person should review toxicity results before acting on them.
-
+* The neuroticism module sees one text at a time, which is not enough to judge a person.
 
 ---
 
