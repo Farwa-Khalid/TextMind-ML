@@ -1,388 +1,264 @@
-# AI Behavioural Analysis Platform
+# TextMind ML
 
-An AI-powered behavioural analysis platform developed as a Final Year Project (FYP). The system combines Natural Language Processing (NLP), machine learning, and conversational analysis to provide behavioural insights through multiple AI-based modules.
+Emotion, sentiment, and toxicity analysis for real-world text, including slang, emojis, mixed opinions, and sarcasm.
 
-## Overview
+TextMind ML starts from pretrained transformer models and adds its own processing and explanation layers around them. **No model was retrained.** The contribution is in what happens before the model (adding context), after it (explaining the result), and beside it (adding a second signal).
 
-The AI Behavioural Analysis Platform analyzes user-provided text and conversational responses using multiple specialized AI modules.
-
-The platform currently includes:
-
-* **Emotion Analysis**
-* **Sentiment Analysis**
-* **Toxicity Detection**
-* **Neuroticism Analysis**
-* **Behavioural Analysis Chatbot**
-
-The system is designed to analyze different aspects of user language and behaviour while providing a structured conversational assessment and personalized exercises.
-
-> **Note:** This project is intended for educational and research purposes. It is not a medical or clinical diagnostic system.
+> **Note:** This is an academic project for educational and research use. It is not a medical or clinical diagnostic system.
 
 ---
 
-## Features
+## What We Added
 
-### 1. Emotion Analysis
+| Module | Pretrained model | Gap | Our contribution |
+| --- | --- | --- | --- |
+| **Emotion** | `SamLowe/roberta-base-go_emotions` | Slang and emojis change meaning with context | A context layer that works out the likely meaning and adds it to the text before classification |
+| **Sentiment** | `distilbert-base-uncased-finetuned-sst-2-english` | One label per text hides mixed opinions | Aspect-level explanations that combine SHAP values with grammar analysis |
+| **Toxicity** | Detoxify (`original`) | Toxicity scores say nothing about sarcasm | A second irony model whose result is returned with the toxicity scores |
 
-The emotion analysis module uses a pretrained Hugging Face transformer model to identify emotions expressed in user text.
+---
 
-The system can return the most relevant emotions along with their confidence scores.
+## 1. Emotion Module
 
-### 2. Sentiment Analysis
+**Base model:** RoBERTa trained on GoEmotions, which scores 28 labels. The module returns the top 3 with confidence scores.
 
-The sentiment module determines whether the provided text expresses a positive or negative sentiment.
+### Our contribution: context enrichment
 
-### 3. Toxicity Detection
+The word "cooked" can mean *exhausted* or *in trouble*, and 😭 can mean *sadness* or *laughter*. Our layer uses the surrounding words to decide, then passes that meaning to the model.
 
-The toxicity module analyzes text for potentially toxic language using a pretrained toxicity detection model.
+```text
+Text ──► Detect slang and emojis ──► Choose meaning from context ──► Add context phrases ──► GoEmotions model
+```
 
-### 4. Neuroticism Analysis
+| Step | What it does | File |
+| --- | --- | --- |
+| Slang detection | Matches 259 slang terms, longest phrase first | `shared_utils/slang_mapper.py` |
+| Emoji detection | Finds all emojis, with custom Gen Z meanings for 39 | `shared_utils/emoji_mapper.py` |
+| Context rules | Scores each possible meaning by its matching keywords; 55 slang terms and 20 emojis have rules | `shared_utils/context_processor.py` |
+| Enrichment | Adds the chosen meanings, plus cues for academic stress and repeated emojis | `shared_utils/compact_enrichment.py` |
 
-The neuroticism module uses sentence embeddings and a machine-learning classifier to estimate whether text contains behavioural patterns associated with neuroticism.
+If no meaning has supporting evidence, or two are tied, the term is marked **ambiguous** and nothing is added for it. The system does not guess.
 
-The current implementation uses:
+**The same emoji, read differently:**
 
-* `all-mpnet-base-v2` sentence embeddings
-* Logistic Regression classifier
-* Saved trained model (`neurotic_model.pkl`)
+| Input | Context added |
+| --- | --- |
+| `I miss my family 😭💔` | sadness, heartbreak or sadness |
+| `LMAO bro that meme is hilarious 😭💀` | amusement or laughter, informal form of address, extreme laughter, laughter |
+| `Bro, that exam cooked me 💀😭` | informal form of address, overwhelmed or in trouble, feeling overwhelmed, academic stress |
 
-The model produces probabilities for the predicted classes rather than relying only on a binary prediction.
+### Evaluation
 
-### 5. Behavioural Analysis Chatbot
+`evaluation.py` compares four versions of the input:
 
-The chatbot provides a structured conversational assessment focused on behavioural dimensions associated with neuroticism.
+| Version | Input to the model |
+| --- | --- |
+| E1 | Original text |
+| E2 | Text with detailed explanations |
+| E3 | Text with compact context phrases (**used in the module**) |
+| E4 | E3 with a further check that selected meanings are preserved |
 
-The current chatbot considers eight dimensions:
+The labelled dataset has 200 examples (100 validation, 100 test). The saved results come from an earlier run on 20 examples, before the dataset and rules were expanded:
 
-1. Future Worry
-2. Rumination
-3. Uncertainty
-4. Overthinking
-5. Social Evaluation
-6. Self-Doubt
-7. Emotional Reactivity
-8. Worry Persistence
+| Micro-F1 | E1 | E2 | E3 |
+| --- | --- | --- | --- |
+| Validation (10) | 0.593 | 0.519 | 0.519 |
+| Test (10) | 0.667 | 0.667 | 0.667 |
 
-The chatbot:
+In that small run, enrichment did not improve on the original text. A run on the full dataset is needed before drawing a conclusion.
 
-* Asks assessment questions
-* Routes user responses
-* Detects unclear or unrelated responses
-* Collects behavioural evidence
-* Tracks dimension scores
-* Identifies higher-scoring behavioural dimensions
-* Recommends personalized coping exercises
-* Supports reassessment after exercises
+---
+
+## 2. Sentiment Module
+
+**Base model:** DistilBERT fine-tuned on SST-2, which labels a whole text as positive or negative.
+
+### Our contribution: aspect-level explanations
+
+For *"Service was slow, but the people were friendly."*, the base model returns only **positive**. Our method separates the two opinions:
+
+| Aspect | Linked opinion word | Polarity |
+| --- | --- | --- |
+| Service | slow | Negative |
+| people | friendly | Positive |
+
+How `explain_sentiment()` works:
+
+1. **SHAP** measures how strongly each word pushes the model towards positive or negative.
+2. **spaCy** finds the nouns and links each one to its opinion words using grammar, including modifiers and negation.
+3. **Aggregation** adds up the SHAP values for each aspect. An opinion word shared by several aspects is split between them.
+4. **Summary** gives each aspect's polarity, whether the text is mixed, and which aspect had the strongest influence.
+
+### Evaluation
+
+We tested on SemEval-2014 Task 4 sentences containing **both** positive and negative aspects, the hardest case for a single-label model. Values are accuracy:
+
+| Method | Restaurants, development (269 aspects) | Restaurants, held-out (49 aspects) | Laptops (120 aspects) |
+| --- | --- | --- | --- |
+| Sentence label only | 0.532 | 0.531 | 0.558 |
+| SHAP on the aspect word | 0.673 | 0.653 | 0.500 |
+| SHAP in a ±3 word window | 0.770 | 0.735 | 0.608 |
+| **Ours: linked opinion words** | **0.822** | 0.714 | 0.575 |
+| **Ours: linked, with window fallback** | 0.818 | **0.755** | **0.608** |
+
+* On restaurant reviews, the fallback version beats the sentence label by 29 points in development and 22 points on held-out data. Both gains are significant (95% bootstrap intervals exclude zero).
+* Its lead over the simple window is significant on the development set only. The held-out set is small.
+* On laptop reviews, no gain is significant, so the method does not yet transfer well to a new domain.
+
+`explain_sentiment()` uses the linked version and skips nouns with no linked opinion word. The fallback exists only in the evaluation script.
+
+---
+
+## 3. Toxicity Module
+
+**Base model:** Detoxify `original`, which scores six categories: toxicity, severe toxicity, obscene, threat, insult, and identity attack.
+
+### Our contribution: a sarcasm signal
+
+A sarcastic remark can be hurtful without using toxic words. We run a second pretrained model, `cardiffnlp/twitter-roberta-base-irony`, on the same text and return both results together.
+
+| Output field | Meaning |
+| --- | --- |
+| `predictions` | All six toxicity scores, highest first |
+| `is_sarcastic` | `True` when irony is predicted with a score above 0.5 |
+| `sarcasm_score` | Irony confidence, or `0` when the text is not flagged |
+
+The sarcasm result is a separate signal and does not change the toxicity scores. This combination has not been formally evaluated yet.
+
+---
+
+## Word-Level Explanations
+
+`explainability.py` works with all three modules. It uses `transformers-interpret` to show which words pushed the base model **toward** or **away from** its predicted label, strongest first.
 
 ---
 
 ## Project Structure
 
 ```text
-AI-Behavioural-Analysis-Platform/
-│
-├── app.py
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
-├── chatbot/
-│   └── chatbot_engine.py
-│
+TextMind-ML/
 ├── emotion_module/
-│   ├── emotion_model.py
-│   └── emotion_test.py
-│
-├── neuroticism_module/
-│   ├── neuroticism_model.py
-│   ├── neuroticism_test.py
-│   ├── neurotic_model.pkl
-│   └── mpnet_embedder/
-│
+│   └── emotion_model.py          # detect_emotions()
 ├── sentiment_module/
-│   ├── sentiment_model.py
-│   └── sentiment_test.py
-│
+│   ├── sentiment_model.py        # detect_sentiment(), explain_sentiment()
+│   ├── evaluate_aspects.py       # SemEval evaluation
+│   ├── analyze.py                # Confidence intervals and error analysis
+│   └── eval_*.json               # Saved results
 ├── toxicity_module/
-│   ├── toxicity_model.py
-│   └── toxicity_test.py
-│
+│   └── toxicity_model.py         # detect_toxicity()
 ├── shared_utils/
+│   ├── slang_mapper.py
 │   ├── emoji_mapper.py
-│   ├── preprocessing.py
-│   └── slang_mapper.py
-│
-├── templates/
-│   ├── index.html
-│   └── chatbot.html
-│
-└── test_*.py
+│   ├── context_processor.py      # Context rules engine
+│   ├── enrichment.py             # E2: detailed
+│   ├── compact_enrichment.py     # E3: compact
+│   ├── e4_enrichment.py          # E4
+│   └── mappings/                 # Slang, emoji, and context rule JSON files
+├── explainability.py             # Word-level explanations
+├── evaluation.py                 # Emotion evaluation
+├── evaluation_dataset.jsonl      # 200 labelled examples
+└── ml_api.py                     # JSON API
 ```
 
----
-
-## Technologies Used
-
-### Programming Language
-
-* Python
-
-### Backend
-
-* Flask
-
-### Machine Learning & NLP
-
-* Scikit-learn
-* PyTorch
-* Hugging Face Transformers
-* Sentence Transformers
-* Detoxify
-
-### Models
-
-The project currently integrates pretrained and custom machine-learning models, including:
-
-* `SamLowe/roberta-base-go_emotions`
-* `distilbert-base-uncased-finetuned-sst-2-english`
-* Detoxify
-* `all-mpnet-base-v2`
-* Custom Logistic Regression neuroticism classifier
-
-### Frontend
-
-* HTML
-* CSS
-* JavaScript
-* Flask Jinja templates
-
----
-
-## Chatbot Assessment Flow
-
-The behavioural chatbot follows a structured assessment process.
-
-```text
-Start
-  │
-  ▼
-Initial Greeting
-  │
-  ▼
-Behavioural Question
-  │
-  ▼
-User Response
-  │
-  ├── Relevant ──────► Analyze & Store Evidence
-  │
-  ├── Unclear ───────► Ask for Clarification
-  │
-  └── Unrelated ─────► Neutral/Fallback Response
-  │
-  ▼
-Continue Assessment
-  │
-  ▼
-Analyze Behavioural Dimensions
-  │
-  ▼
-Identify Higher-Scoring Dimensions
-  │
-  ▼
-Recommend Exercises
-  │
-  ▼
-User Completes Exercises
-  │
-  ▼
-Reassessment
-  │
-  ▼
-Compare Behavioural Scores
-```
-
----
-
-## Behavioural Dimensions
-
-The chatbot currently evaluates the following dimensions:
-
-| Dimension            | Description                                                |
-| -------------------- | ---------------------------------------------------------- |
-| Future Worry         | Concern about future events and possible negative outcomes |
-| Rumination           | Repeatedly thinking about past events                      |
-| Uncertainty          | Difficulty dealing with uncertain situations               |
-| Overthinking         | Excessive analysis and difficulty stopping thoughts        |
-| Social Evaluation    | Concern about how others perceive or judge the user        |
-| Self-Doubt           | Doubting one's own abilities or decisions                  |
-| Emotional Reactivity | Strong emotional responses to stressful events             |
-| Worry Persistence    | Difficulty stopping worry once it begins                   |
-
----
-
-## Personalized Exercises
-
-Based on the assessment results, the chatbot can recommend exercises related to the user's higher-scoring dimensions.
-
-Examples include:
-
-* **Future Worry Reset**
-* **Thought Release**
-* **Uncertainty Practice**
-* **Decision Stop Point**
-* **Social Judgment Check**
-* **Self-Confidence Evidence**
-* **Pause and Calm**
-* **Worry Time Boundary**
-
-After completing the exercises, the chatbot can move into a reassessment phase.
-
----
-
-## Testing
-
-The repository contains separate test files for different components of the chatbot:
-
-```text
-test_chatbot_engine.py
-test_chatbot_routing.py
-test_chatbot_turn.py
-test_exercise_phase.py
-test_full_assesment.py
-test_full_chatbot.py
-test_reassessment.py
-```
-
-These tests are used to verify:
-
-* Chatbot initialization
-* Response routing
-* Conversation turns
-* Evidence collection
-* Exercise recommendations
-* Assessment completion
-* Reassessment
-* End-to-end chatbot behaviour
+The repository also contains other components of the wider TextMind project, which this README does not cover.
 
 ---
 
 ## Installation
 
-### 1. Clone the repository
-
 ```bash
-git clone <YOUR-GITHUB-REPOSITORY-URL>
-```
-
-### 2. Open the project
-
-```bash
-cd AI-Behavioural-Analysis-Platform
-```
-
-### 3. Create a virtual environment
-
-```bash
+git clone https://github.com/Farwa-Khalid/TextMind-ML.git
+cd TextMind-ML
 python -m venv venv
 ```
 
-### 4. Activate the virtual environment
+Activate the environment:
 
-On Windows:
-
-```powershell
-venv\Scripts\activate
+```bash
+venv\Scripts\activate           # Windows
+source venv/bin/activate        # macOS or Linux
 ```
 
-### 5. Install dependencies
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
+pip install pandas transformers-interpret
+python -m spacy download en_core_web_sm
 ```
 
-### 6. Run the application
+The pretrained models download on first use, so the first run needs an internet connection.
+
+---
+
+## Usage
+
+Run from the project root and pass in the raw text:
+
+```python
+from emotion_module.emotion_model import detect_emotions
+from sentiment_module.sentiment_model import detect_sentiment, explain_sentiment
+from toxicity_module.toxicity_model import detect_toxicity
+from explainability import explain
+
+detect_emotions("Bro, that exam cooked me 💀😭")
+detect_sentiment("Service was slow, but the people were friendly.")
+explain_sentiment("Service was slow, but the people were friendly.")
+detect_toxicity("Wow, what a genius idea.")
+
+explain("emotion", "I am worried about tomorrow.")   # or "sentiment", "toxicity"
+```
+
+### API endpoints
+
+`ml_api.py` exposes the modules as `POST` endpoints that accept `{"text": "..."}`:
+
+| Endpoint | Returns |
+| --- | --- |
+| `/api/analyze/emotion` | Top 3 emotions and the context used |
+| `/api/analyze/sentiment` | Positive or negative label with score |
+| `/api/analyze/toxicity` | Toxicity scores and sarcasm signal |
+| `/api/explain/sentiment` | Aspect-level sentiment explanation |
+| `/api/explain/emotion`, `/api/explain/toxicity` | Word-level explanation |
+
+The API file also loads other TextMind components, so it needs their dependencies and model files to start. The Python functions above do not.
+
+### Reproduce the evaluations
 
 ```bash
-python app.py
+# Emotion: overwrites the saved evaluation CSV files
+python evaluation.py
+
+# Sentiment: confidence intervals from saved results
+cd sentiment_module
+python analyze.py eval_heldout.json
+
+# Sentiment: full run on mixed-opinion sentences (SHAP is slow)
+python evaluate_aspects.py --data Restaurants_Train_v2.xml --mixed_only --limit 100 --out my_results.json
 ```
 
-Then open the local Flask address shown in the terminal.
+---
+
+## Limitations
+
+* Context rules are written by hand, so new slang needs new rules.
+* Sentiment has no neutral class at the text level.
+* Aspect detection depends on spaCy's grammar parsing and can miss unusual sentences.
+* All modules are designed for English text.
+* Pretrained models can carry bias from their training data. A person should review toxicity results before acting on them.
+
+## Future Work
+
+* [ ] Run the emotion evaluation on the full 200-example dataset
+* [ ] Add the window fallback to `explain_sentiment()`
+* [ ] Evaluate the sarcasm signal on labelled data
+* [ ] Improve aspect-level results outside restaurant reviews
 
 ---
 
-## Running Tests
+## Author
 
-Individual tests can be executed using:
-
-```bash
-python test_chatbot_engine.py
-```
-
-or:
-
-```bash
-python test_full_chatbot.py
-```
-
-The complete test suite can also be executed with:
-
-```bash
-python -m pytest
-```
-
-if `pytest` is installed.
-
----
-
-## Current Development Status
-
-### Completed
-
-* [x] Flask application
-* [x] Emotion analysis module
-* [x] Sentiment analysis module
-* [x] Toxicity detection module
-* [x] Neuroticism prediction module
-* [x] Shared text preprocessing
-* [x] Behavioural chatbot engine
-* [x] Behavioural dimension tracking
-* [x] Response routing
-* [x] Neutral/fallback handling
-* [x] Personalized exercise recommendations
-* [x] Reassessment flow
-* [x] Multiple chatbot tests
-
-### Future Work
-
-* [ ] Improve neuroticism model performance
-* [ ] Expand behavioural question bank
-* [ ] Improve uncertainty handling
-* [ ] Improve chatbot response generation
-* [ ] Complete API-based architecture
-* [ ] Develop React frontend
-* [ ] Add persistent database storage
-* [ ] Improve authentication and user management
-* [ ] Improve UI/UX
-* [ ] Add comprehensive evaluation metrics
-
----
-
-## Disclaimer
-
-This project is an academic Final Year Project and is intended for educational and research purposes.
-
-The behavioural and neuroticism predictions should not be interpreted as medical, psychological, or clinical diagnoses.
-
----
-
-## Authors
-
-**Final Year Project — AI Behavioural Analysis Platform**
-
-Developed as part of a Bachelor of Science in Computer Science degree.
-
----
+Developed as part of a Final Year Project for the Bachelor of Science in Computer Science degree.
 
 ## License
 

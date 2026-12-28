@@ -2,8 +2,6 @@ from transformers import pipeline
 
 import shap
 import spacy
-from transformers import pipeline
-
 
 from collections import Counter
 
