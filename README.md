@@ -1,41 +1,135 @@
 # TextMind ML
 
-The machine learning modules behind TextMind. TextMind ML analyzes user-provided text for **emotion**, **sentiment**, and **toxicity** using pretrained NLP models, served through a simple Flask web app.
+Emotion, sentiment, and toxicity analysis for real-world text, including slang, emojis, mixed opinions, and sarcasm.
 
-> **Note:** This project is intended for educational and research purposes. It is not a medical or clinical diagnostic system.
+TextMind ML starts from pretrained transformer models and adds its own processing and explanation layers around them. **No model was retrained.** The contribution is in what happens before the model (adding context), after it (explaining the result), and beside it (adding a second signal).
+
+> **Note:** This is an academic project for educational and research use. It is not a medical or clinical diagnostic system.
 
 ---
 
-## Modules
+## What We Added
 
-| Module | What it does | Model | Output |
+| Module | Pretrained model | Gap | Our contribution |
 | --- | --- | --- | --- |
-| **Emotion Analysis** | Identifies the emotions expressed in text | `SamLowe/roberta-base-go_emotions` | Most relevant emotions with confidence scores |
-| **Sentiment Analysis** | Determines the overall tone of the text | `distilbert-base-uncased-finetuned-sst-2-english` | Positive or negative |
-| **Toxicity Detection** | Checks text for potentially toxic language | Detoxify | Toxicity scores |
-
-Each module lives in its own folder with its own test file, so it can be used and tested independently. Text preprocessing, emoji mapping, and slang mapping are kept in `shared_utils/`.
+| **Emotion** | `SamLowe/roberta-base-go_emotions` | Slang and emojis change meaning with context | A context layer that works out the likely meaning and adds it to the text before classification |
+| **Sentiment** | `distilbert-base-uncased-finetuned-sst-2-english` | One label per text hides mixed opinions | Aspect-level explanations that combine SHAP values with grammar analysis |
+| **Toxicity** | Detoxify (`original`) | Toxicity scores say nothing about sarcasm | A second irony model whose result is returned with the toxicity scores |
 
 ---
 
-## How It Works
+## 1. Emotion Module
+
+**Base model:** RoBERTa trained on GoEmotions, which scores 28 labels. The module returns the top 3 with confidence scores.
+
+### Our contribution: context enrichment
+
+The word "cooked" can mean *exhausted* or *in trouble*, and 😭 can mean *sadness* or *laughter*. Our layer uses the surrounding words to decide, then passes that meaning to the model.
 
 ```text
-                User Text
-                    │
-                    ▼
-              Preprocessing
-        (cleaning, emoji, slang)
-                    │
-      ┌─────────────┼─────────────┐
-      ▼             ▼             ▼
-   Emotion      Sentiment      Toxicity
-   Module        Module         Module
-      │             │             │
-      └─────────────┼─────────────┘
-                    ▼
-                 Results
+Text ──► Detect slang and emojis ──► Choose meaning from context ──► Add context phrases ──► GoEmotions model
 ```
+
+| Step | What it does | File |
+| --- | --- | --- |
+| Slang detection | Matches 259 slang terms, longest phrase first | `shared_utils/slang_mapper.py` |
+| Emoji detection | Finds all emojis, with custom Gen Z meanings for 39 | `shared_utils/emoji_mapper.py` |
+| Context rules | Scores each possible meaning by its matching keywords; 55 slang terms and 20 emojis have rules | `shared_utils/context_processor.py` |
+| Enrichment | Adds the chosen meanings, plus cues for academic stress and repeated emojis | `shared_utils/compact_enrichment.py` |
+
+If no meaning has supporting evidence, or two are tied, the term is marked **ambiguous** and nothing is added for it. The system does not guess.
+
+**The same emoji, read differently:**
+
+| Input | Context added |
+| --- | --- |
+| `I miss my family 😭💔` | sadness, heartbreak or sadness |
+| `LMAO bro that meme is hilarious 😭💀` | amusement or laughter, informal form of address, extreme laughter, laughter |
+| `Bro, that exam cooked me 💀😭` | informal form of address, overwhelmed or in trouble, feeling overwhelmed, academic stress |
+
+### Evaluation
+
+`evaluation.py` compares four versions of the input:
+
+| Version | Input to the model |
+| --- | --- |
+| E1 | Original text |
+| E2 | Text with detailed explanations |
+| E3 | Text with compact context phrases (**used in the module**) |
+| E4 | E3 with a further check that selected meanings are preserved |
+
+The labelled dataset has 200 examples (100 validation, 100 test). The saved results come from an earlier run on 20 examples, before the dataset and rules were expanded:
+
+| Micro-F1 | E1 | E2 | E3 |
+| --- | --- | --- | --- |
+| Validation (10) | 0.593 | 0.519 | 0.519 |
+| Test (10) | 0.667 | 0.667 | 0.667 |
+
+In that small run, enrichment did not improve on the original text. A run on the full dataset is needed before drawing a conclusion.
+
+---
+
+## 2. Sentiment Module
+
+**Base model:** DistilBERT fine-tuned on SST-2, which labels a whole text as positive or negative.
+
+### Our contribution: aspect-level explanations
+
+For *"Service was slow, but the people were friendly."*, the base model returns only **positive**. Our method separates the two opinions:
+
+| Aspect | Linked opinion word | Polarity |
+| --- | --- | --- |
+| Service | slow | Negative |
+| people | friendly | Positive |
+
+How `explain_sentiment()` works:
+
+1. **SHAP** measures how strongly each word pushes the model towards positive or negative.
+2. **spaCy** finds the nouns and links each one to its opinion words using grammar, including modifiers and negation.
+3. **Aggregation** adds up the SHAP values for each aspect. An opinion word shared by several aspects is split between them.
+4. **Summary** gives each aspect's polarity, whether the text is mixed, and which aspect had the strongest influence.
+
+### Evaluation
+
+We tested on SemEval-2014 Task 4 sentences containing **both** positive and negative aspects, the hardest case for a single-label model. Values are accuracy:
+
+| Method | Restaurants, development (269 aspects) | Restaurants, held-out (49 aspects) | Laptops (120 aspects) |
+| --- | --- | --- | --- |
+| Sentence label only | 0.532 | 0.531 | 0.558 |
+| SHAP on the aspect word | 0.673 | 0.653 | 0.500 |
+| SHAP in a ±3 word window | 0.770 | 0.735 | 0.608 |
+| **Ours: linked opinion words** | **0.822** | 0.714 | 0.575 |
+| **Ours: linked, with window fallback** | 0.818 | **0.755** | **0.608** |
+
+* On restaurant reviews, the fallback version beats the sentence label by 29 points in development and 22 points on held-out data. Both gains are significant (95% bootstrap intervals exclude zero).
+* Its lead over the simple window is significant on the development set only. The held-out set is small.
+* On laptop reviews, no gain is significant, so the method does not yet transfer well to a new domain.
+
+`explain_sentiment()` uses the linked version and skips nouns with no linked opinion word. The fallback exists only in the evaluation script.
+
+---
+
+## 3. Toxicity Module
+
+**Base model:** Detoxify `original`, which scores six categories: toxicity, severe toxicity, obscene, threat, insult, and identity attack.
+
+### Our contribution: a sarcasm signal
+
+A sarcastic remark can be hurtful without using toxic words. We run a second pretrained model, `cardiffnlp/twitter-roberta-base-irony`, on the same text and return both results together.
+
+| Output field | Meaning |
+| --- | --- |
+| `predictions` | All six toxicity scores, highest first |
+| `is_sarcastic` | `True` when irony is predicted with a score above 0.5 |
+| `sarcasm_score` | Irony confidence, or `0` when the text is not flagged |
+
+The sarcasm result is a separate signal and does not change the toxicity scores. This combination has not been formally evaluated yet.
+
+---
+
+## Word-Level Explanations
+
+`explainability.py` works with all three modules. It uses `transformers-interpret` to show which words pushed the base model **toward** or **away from** its predicted label, strongest first.
 
 ---
 
@@ -43,143 +137,128 @@ Each module lives in its own folder with its own test file, so it can be used an
 
 ```text
 TextMind-ML/
-│
-├── app.py                    # Flask application
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
 ├── emotion_module/
-│   ├── emotion_model.py
-│   └── emotion_test.py
-│
+│   └── emotion_model.py          # detect_emotions()
 ├── sentiment_module/
-│   ├── sentiment_model.py
-│   └── sentiment_test.py
-│
+│   ├── sentiment_model.py        # detect_sentiment(), explain_sentiment()
+│   ├── evaluate_aspects.py       # SemEval evaluation
+│   ├── analyze.py                # Confidence intervals and error analysis
+│   └── eval_*.json               # Saved results
 ├── toxicity_module/
-│   ├── toxicity_model.py
-│   └── toxicity_test.py
-│
+│   └── toxicity_model.py         # detect_toxicity()
 ├── shared_utils/
-│   ├── emoji_mapper.py       # Emoji mapping
-│   ├── preprocessing.py      # Shared text preprocessing
-│   └── slang_mapper.py       # Slang mapping
-│
-└── templates/
-    └── index.html            # Web interface
+│   ├── slang_mapper.py
+│   ├── emoji_mapper.py
+│   ├── context_processor.py      # Context rules engine
+│   ├── enrichment.py             # E2: detailed
+│   ├── compact_enrichment.py     # E3: compact
+│   ├── e4_enrichment.py          # E4
+│   └── mappings/                 # Slang, emoji, and context rule JSON files
+├── explainability.py             # Word-level explanations
+├── evaluation.py                 # Emotion evaluation
+├── evaluation_dataset.jsonl      # 200 labelled examples
+└── ml_api.py                     # JSON API
 ```
 
----
-
-## Technologies Used
-
-| Area | Tools |
-| --- | --- |
-| Language | Python |
-| Backend | Flask |
-| Machine Learning & NLP | PyTorch, Hugging Face Transformers, Detoxify |
-| Frontend | HTML, CSS, JavaScript, Jinja templates |
+The repository also contains other components of the wider TextMind project, which this README does not cover.
 
 ---
 
 ## Installation
 
-### 1. Clone the repository
-
 ```bash
-git clone <YOUR-GITHUB-REPOSITORY-URL>
+git clone https://github.com/Farwa-Khalid/TextMind-ML.git
 cd TextMind-ML
-```
-
-### 2. Create a virtual environment
-
-```bash
 python -m venv venv
 ```
 
-### 3. Activate the virtual environment
-
-On Windows:
-
-```powershell
-venv\Scripts\activate
-```
-
-On macOS or Linux:
+Activate the environment:
 
 ```bash
-source venv/bin/activate
+venv\Scripts\activate           # Windows
+source venv/bin/activate        # macOS or Linux
 ```
 
-### 4. Install dependencies
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
+pip install pandas transformers-interpret
+python -m spacy download en_core_web_sm
 ```
 
-### 5. Run the application
-
-```bash
-python app.py
-```
-
-Then open the local Flask address shown in the terminal.
-
-> The pretrained models are downloaded the first time they are used, so the first run needs an internet connection and may take longer.
+The pretrained models download on first use, so the first run needs an internet connection.
 
 ---
 
-## Running Tests
+## Usage
 
-Run each module's test from the project root:
+Run from the project root and pass in the raw text:
+
+```python
+from emotion_module.emotion_model import detect_emotions
+from sentiment_module.sentiment_model import detect_sentiment, explain_sentiment
+from toxicity_module.toxicity_model import detect_toxicity
+from explainability import explain
+
+detect_emotions("Bro, that exam cooked me 💀😭")
+detect_sentiment("Service was slow, but the people were friendly.")
+explain_sentiment("Service was slow, but the people were friendly.")
+detect_toxicity("Wow, what a genius idea.")
+
+explain("emotion", "I am worried about tomorrow.")   # or "sentiment", "toxicity"
+```
+
+### API endpoints
+
+`ml_api.py` exposes the modules as `POST` endpoints that accept `{"text": "..."}`:
+
+| Endpoint | Returns |
+| --- | --- |
+| `/api/analyze/emotion` | Top 3 emotions and the context used |
+| `/api/analyze/sentiment` | Positive or negative label with score |
+| `/api/analyze/toxicity` | Toxicity scores and sarcasm signal |
+| `/api/explain/sentiment` | Aspect-level sentiment explanation |
+| `/api/explain/emotion`, `/api/explain/toxicity` | Word-level explanation |
+
+The API file also loads other TextMind components, so it needs their dependencies and model files to start. The Python functions above do not.
+
+### Reproduce the evaluations
 
 ```bash
-python -m emotion_module.emotion_test
-python -m sentiment_module.sentiment_test
-python -m toxicity_module.toxicity_test
+# Emotion: overwrites the saved evaluation CSV files
+python evaluation.py
+
+# Sentiment: confidence intervals from saved results
+cd sentiment_module
+python analyze.py eval_heldout.json
+
+# Sentiment: full run on mixed-opinion sentences (SHAP is slow)
+python evaluate_aspects.py --data Restaurants_Train_v2.xml --mixed_only --limit 100 --out my_results.json
 ```
 
 ---
 
 ## Limitations
 
-* The models may misread sarcasm, humour, or text that depends on missing context.
-* Sentiment is limited to positive or negative; there is no neutral class.
-* Confidence scores show how certain a model is, not whether its prediction is correct.
-* Pretrained models can carry biases from their training data, so toxicity results should be reviewed by a person before being acted on.
+* Context rules are written by hand, so new slang needs new rules.
+* Sentiment has no neutral class at the text level.
+* Aspect detection depends on spaCy's grammar parsing and can miss unusual sentences.
+* All modules are designed for English text.
+* Pretrained models can carry bias from their training data. A person should review toxicity results before acting on them.
 
----
+## Future Work
 
-## Development Status
-
-### Completed
-
-* [x] Flask application
-* [x] Emotion analysis module
-* [x] Sentiment analysis module
-* [x] Toxicity detection module
-* [x] Shared text preprocessing
-
-### Future Work
-
-* [ ] Add comprehensive evaluation metrics
-* [ ] Complete API-based architecture
-* [ ] Improve UI/UX
-
----
-
-## Disclaimer
-
-This is an academic project. Its predictions are automated estimates and should not be interpreted as medical, psychological, or clinical assessments.
+* [ ] Run the emotion evaluation on the full 200-example dataset
+* [ ] Add the window fallback to `explain_sentiment()`
+* [ ] Evaluate the sarcasm signal on labelled data
+* [ ] Improve aspect-level results outside restaurant reviews
 
 ---
 
 ## Author
 
 Developed as part of a Final Year Project for the Bachelor of Science in Computer Science degree.
-
----
 
 ## License
 
