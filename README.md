@@ -271,12 +271,6 @@ Some scripts ask you to type a sentence.
 * All modules are designed for English text.
 * Pretrained models can carry bias from their training data. A person should review toxicity results before acting on them.
 
-## Future Work
-
-* [ ] Run the emotion evaluation on the full 200-example dataset
-* [ ] Add the window fallback to `explain_sentiment()`
-* [ ] Evaluate the sarcasm signal on labelled data
-* [ ] Improve aspect-level results outside restaurant reviews
 
 ---
 
