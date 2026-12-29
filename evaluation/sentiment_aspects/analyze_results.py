@@ -6,7 +6,8 @@ import random
 from collections import defaultdict
 
 d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent / "results" / "eval_results.json", encoding="utf-8"))["details"]
-methods = ["sentence_label", "own_shap", "window_shap", "ours_linked", "ours_fallback"]
+methods = ["sentence_label", "own_shap", "window_shap", "ours_linked", "ours_fallback", "ours_opinion"]
+methods = [m for m in methods if m in d[0]]  # older result files have no ours_opinion
 
 # group by sentence: aspects in one sentence are not independent, so resample sentences
 by_sentence = defaultdict(list)
@@ -38,7 +39,10 @@ for m in methods:
 
 print("\nPaired differences (95% CI; if it contains 0, the difference is not significant)")
 for a, b in [("ours_fallback", "window_shap"), ("ours_linked", "window_shap"),
-             ("ours_fallback", "sentence_label"), ("window_shap", "sentence_label")]:
+             ("ours_fallback", "sentence_label"), ("window_shap", "sentence_label"),
+             ("ours_opinion", "ours_fallback"), ("ours_opinion", "sentence_label")]:
+    if a not in methods or b not in methods:
+        continue
     lo, hi = bootstrap(lambda rows: acc(rows, a) - acc(rows, b))
     print(f"  {a} - {b}: {acc(d, a) - acc(d, b):+.3f}   [{lo:+.3f}, {hi:+.3f}]")
 

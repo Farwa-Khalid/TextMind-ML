@@ -1,0 +1,14 @@
+; Extra opinion words that are common in reviews and lectures but missing
+; from both the Hu & Liu lexicon and the VADER lexicon.
+; Chosen by hand from general review vocabulary, before running any evaluation.
+; Polarity is not taken from this list: each word is still scored by the
+; sentiment model. This list only marks the word as an opinion word.
+informative
+insightful
+tasty
+flavorful
+flavourful
+undercooked
+overcooked
+burnt
+understaffed

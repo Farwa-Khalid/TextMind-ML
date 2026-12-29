@@ -1,10 +1,20 @@
+import json
+
 from toxicity_module.toxicity_model import detect_toxicity
-from shared_utils.preprocessing import preprocess_text
 
-text = input("Enter text: ")
-processed_text = preprocess_text(text)
+text = input("Enter text: ").strip()
+if not text:
+    raise SystemExit("Please enter some text.")
 
-print(processed_text)
-results = detect_toxicity(processed_text)
+result = detect_toxicity(text)
 
-print(results)
+print("\n--- Toxicity scores ---")
+for prediction in result["predictions"]:
+    print(f"  {prediction['label']}: {prediction['score']:.1%}")
+
+print("\n--- Sarcasm signal ---")
+print("  Sarcastic:", result["is_sarcastic"])
+print(f"  Score:     {result['sarcasm_score']:.1%}")
+
+print("\n--- Full output (JSON) ---")
+print(json.dumps(result, indent=2, ensure_ascii=False))

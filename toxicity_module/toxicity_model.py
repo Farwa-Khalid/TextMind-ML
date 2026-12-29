@@ -24,14 +24,6 @@ def detect_toxicity(text):
     sarcasm_result = sarcasm_pipeline(text)[0]
     sarcasm_label = sarcasm_result['label']
     sarcasm_score = round(float(sarcasm_result['score']), 4)
-    
-    
-    print(f"\n--- SARCASM DEBUG ---")
-    print(f"Text: {text}")
-    print(f"Model Output Label: {sarcasm_label}")
-    print(f"Model Output Score: {sarcasm_score}")
-    print(f"---------------------\n")
-    
 
     is_sarcastic = False
     if sarcasm_label.lower() == 'irony' and sarcasm_score > 0.5:

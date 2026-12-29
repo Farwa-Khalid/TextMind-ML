@@ -20,6 +20,10 @@
       "ours_fallback": {
         "accuracy": 0.6083,
         "macro_f1": 0.5906
+      },
+      "ours_opinion": {
+        "accuracy": 0.625,
+        "macro_f1": 0.6173
       }
     },
     "mixed_sentences": {
@@ -42,6 +46,10 @@
       "ours_fallback": {
         "accuracy": 0.6083,
         "macro_f1": 0.5906
+      },
+      "ours_opinion": {
+        "accuracy": 0.625,
+        "macro_f1": 0.6173
       }
     },
     "opinion_link_coverage": 0.708
@@ -59,7 +67,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "In the shop, these MacBooks are encased in a soft rubber enclosure - so you will never know about the razor edge until you buy it, get it home, break the seal and use it (very clever con).",
@@ -73,7 +82,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Drivers updated ok but the BIOS update froze the system up and the computer shut down.",
@@ -86,7 +96,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Drivers updated ok but the BIOS update froze the system up and the computer shut down.",
@@ -99,7 +110,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Drivers updated ok but the BIOS update froze the system up and the computer shut down.",
@@ -112,7 +124,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Everything is so easy to use, Mac software is just so much simpler than Microsoft software.",
@@ -127,7 +140,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Everything is so easy to use, Mac software is just so much simpler than Microsoft software.",
@@ -142,7 +156,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Everything is so easy to use, Mac software is just so much simpler than Microsoft software.",
@@ -153,7 +168,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Also, if you need to talk to a representive at Microsoft, there is a charge, which I believe is robbery, since you are charged enormous amounts for a very badly designed system, which most people would have went with XP if they could.",
@@ -166,7 +182,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Also, if you need to talk to a representive at Microsoft, there is a charge, which I believe is robbery, since you are charged enormous amounts for a very badly designed system, which most people would have went with XP if they could.",
@@ -181,7 +198,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Also, if you need to talk to a representive at Microsoft, there is a charge, which I believe is robbery, since you are charged enormous amounts for a very badly designed system, which most people would have went with XP if they could.",
@@ -194,7 +212,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "I love WIndows 7 which is a vast improvment over Vista.",
@@ -207,7 +226,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I love WIndows 7 which is a vast improvment over Vista.",
@@ -218,7 +238,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "the only fact i dont like about apples is they generally use safari and i dont use safari but after i install Mozzilla firfox i love every single bit about it.",
@@ -232,7 +253,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "the only fact i dont like about apples is they generally use safari and i dont use safari but after i install Mozzilla firfox i love every single bit about it.",
@@ -246,7 +268,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "the only fact i dont like about apples is they generally use safari and i dont use safari but after i install Mozzilla firfox i love every single bit about it.",
@@ -259,7 +282,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I've been impressed with the battery life and the performance for such a small amount of memory.",
@@ -272,7 +296,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I've been impressed with the battery life and the performance for such a small amount of memory.",
@@ -283,7 +308,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "I've been impressed with the battery life and the performance for such a small amount of memory.",
@@ -294,7 +320,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The AMD Turin processor seems to always perform so much better than Intel.",
@@ -307,7 +334,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The AMD Turin processor seems to always perform so much better than Intel.",
@@ -321,7 +349,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "It seems they could have updated XP and done without creating Vista.",
@@ -334,7 +363,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "It seems they could have updated XP and done without creating Vista.",
@@ -347,7 +377,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The store honored their warrenty and made the comment that they don't even recommend the HP brand because of the problems with their warrentys.",
@@ -360,7 +391,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The store honored their warrenty and made the comment that they don't even recommend the HP brand because of the problems with their warrentys.",
@@ -371,7 +403,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Tech support tells me the latter problem is a power supply problem and have offered to fix it if it happens again.",
@@ -384,7 +417,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Tech support tells me the latter problem is a power supply problem and have offered to fix it if it happens again.",
@@ -395,7 +429,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "So what if the laptops/mobile phones look chic and cool? The after sales support is terrible.",
@@ -406,7 +441,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "So what if the laptops/mobile phones look chic and cool? The after sales support is terrible.",
@@ -417,7 +453,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The price premium is a little much, but when you start looking at the features it is worth the added cash.",
@@ -431,7 +468,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The price premium is a little much, but when you start looking at the features it is worth the added cash.",
@@ -444,7 +482,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The size is perfect and I do not recomend anything bigger except for any person who can exceed the limited space it gives you.",
@@ -457,7 +496,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The size is perfect and I do not recomend anything bigger except for any person who can exceed the limited space it gives you.",
@@ -471,7 +511,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "I like those programs better than Office and you can save your files to be completely compatible with the Office programs as well.",
@@ -485,7 +526,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I like those programs better than Office and you can save your files to be completely compatible with the Office programs as well.",
@@ -498,7 +540,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "although its windows vista compared to windows xp sucks.",
@@ -511,7 +554,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "although its windows vista compared to windows xp sucks.",
@@ -522,7 +566,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "the features are great, the only thing it needs is better speakers.",
@@ -535,7 +580,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "the features are great, the only thing it needs is better speakers.",
@@ -548,7 +594,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Navigation through the computer is far superior compared to Windows operating systems, as well.",
@@ -562,7 +609,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Navigation through the computer is far superior compared to Windows operating systems, as well.",
@@ -576,7 +624,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Though the picture, video, and music software is nowhere close to professional grade software Im used to (CS5) but does the job for beginner and even intermediate media designers.",
@@ -590,7 +639,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Though the picture, video, and music software is nowhere close to professional grade software Im used to (CS5) but does the job for beginner and even intermediate media designers.",
@@ -604,7 +654,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Though the picture, video, and music software is nowhere close to professional grade software Im used to (CS5) but does the job for beginner and even intermediate media designers.",
@@ -618,7 +669,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Though the picture, video, and music software is nowhere close to professional grade software Im used to (CS5) but does the job for beginner and even intermediate media designers.",
@@ -632,7 +684,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Even though it is running Snow Leopard, 2.4 GHz C2D is a bit of an antiquated CPU and thus the occasional spinning wheel would appear when running Office Mac applications such as Word or Excel.",
@@ -646,7 +699,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Even though it is running Snow Leopard, 2.4 GHz C2D is a bit of an antiquated CPU and thus the occasional spinning wheel would appear when running Office Mac applications such as Word or Excel.",
@@ -659,7 +713,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Even though it is running Snow Leopard, 2.4 GHz C2D is a bit of an antiquated CPU and thus the occasional spinning wheel would appear when running Office Mac applications such as Word or Excel.",
@@ -673,7 +728,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Even though it is running Snow Leopard, 2.4 GHz C2D is a bit of an antiquated CPU and thus the occasional spinning wheel would appear when running Office Mac applications such as Word or Excel.",
@@ -684,7 +740,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Even though it is running Snow Leopard, 2.4 GHz C2D is a bit of an antiquated CPU and thus the occasional spinning wheel would appear when running Office Mac applications such as Word or Excel.",
@@ -695,7 +752,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Even though it is running Snow Leopard, 2.4 GHz C2D is a bit of an antiquated CPU and thus the occasional spinning wheel would appear when running Office Mac applications such as Word or Excel.",
@@ -708,7 +766,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "lots of extra space but the keyboard is ridiculously small.",
@@ -721,7 +780,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "lots of extra space but the keyboard is ridiculously small.",
@@ -735,7 +795,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Overall I feel this netbook was poor quality, had poor performance, although it did have great battery life when it did work.",
@@ -748,7 +809,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Overall I feel this netbook was poor quality, had poor performance, although it did have great battery life when it did work.",
@@ -762,7 +824,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Overall I feel this netbook was poor quality, had poor performance, although it did have great battery life when it did work.",
@@ -776,7 +839,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "It's also very capable of doing moderate video editing (although you may need the performance boost of the larger MacBook Pros for heavy duty mobile video editing).",
@@ -790,7 +854,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "It's also very capable of doing moderate video editing (although you may need the performance boost of the larger MacBook Pros for heavy duty mobile video editing).",
@@ -801,7 +866,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Keyboard is great but primary and secondary control buttons could be more durable.",
@@ -812,7 +878,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Keyboard is great but primary and secondary control buttons could be more durable.",
@@ -820,6 +887,8 @@
       "gold": "negative",
       "opinion_words": [
         "great",
+        "primary",
+        "secondary",
         "more",
         "durable"
       ],
@@ -827,7 +896,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "It could be a perfect laptop if it would have faster system memory and its radeon 5850 would have DDR5 instead of DDR3.",
@@ -840,7 +910,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "It could be a perfect laptop if it would have faster system memory and its radeon 5850 would have DDR5 instead of DDR3.",
@@ -853,7 +924,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "It could be a perfect laptop if it would have faster system memory and its radeon 5850 would have DDR5 instead of DDR3.",
@@ -866,7 +938,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "It could be a perfect laptop if it would have faster system memory and its radeon 5850 would have DDR5 instead of DDR3.",
@@ -877,7 +950,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The battery doesn't last long but I'm sure an upgrade battery would solve that problem.",
@@ -892,7 +966,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The battery doesn't last long but I'm sure an upgrade battery would solve that problem.",
@@ -905,7 +980,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "That's very possible, but since they don't make Windows XP drivers for the sound card in this machine, I was stuck until Windows 7 came out.",
@@ -919,7 +995,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "That's very possible, but since they don't make Windows XP drivers for the sound card in this machine, I was stuck until Windows 7 came out.",
@@ -930,7 +1007,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "That's very possible, but since they don't make Windows XP drivers for the sound card in this machine, I was stuck until Windows 7 came out.",
@@ -943,7 +1021,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "That included the extra Sony Sonic Stage software, the speakers and the subwoofer I got (that WAS worth the money), the bluetooth mouse for my supposedly bluetooth enabled computer, the extended life battery and the Docking port.",
@@ -954,7 +1033,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "That included the extra Sony Sonic Stage software, the speakers and the subwoofer I got (that WAS worth the money), the bluetooth mouse for my supposedly bluetooth enabled computer, the extended life battery and the Docking port.",
@@ -965,7 +1045,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "That included the extra Sony Sonic Stage software, the speakers and the subwoofer I got (that WAS worth the money), the bluetooth mouse for my supposedly bluetooth enabled computer, the extended life battery and the Docking port.",
@@ -976,7 +1057,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The Material this Pro is made out of seems a lot nicer than any PC  Specs: Like I said this performs a lot better than any computer I've had in the past.",
@@ -987,7 +1069,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The Material this Pro is made out of seems a lot nicer than any PC  Specs: Like I said this performs a lot better than any computer I've had in the past.",
@@ -1000,7 +1083,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The Material this Pro is made out of seems a lot nicer than any PC  Specs: Like I said this performs a lot better than any computer I've had in the past.",
@@ -1011,7 +1095,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "First things first, Macbook pro has many applications to make life easier, unlike the windows computers.",
@@ -1026,7 +1111,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "First things first, Macbook pro has many applications to make life easier, unlike the windows computers.",
@@ -1037,7 +1123,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "It didn't come with any software installed outside of windows media, but for the price, I was very pleased with the condition and the overall product.",
@@ -1051,7 +1138,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "It didn't come with any software installed outside of windows media, but for the price, I was very pleased with the condition and the overall product.",
@@ -1062,7 +1150,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The most recent being that my Safari internet browser is freaking out on me, but I have just been using firefox instead.",
@@ -1075,7 +1164,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The most recent being that my Safari internet browser is freaking out on me, but I have just been using firefox instead.",
@@ -1090,7 +1180,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The laptop is outstanding in all aspects except that it has the Windows 7 starter and not the full Windows 7.",
@@ -1101,7 +1192,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The laptop is outstanding in all aspects except that it has the Windows 7 starter and not the full Windows 7.",
@@ -1114,7 +1206,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Supplied software: The software that comes with this machine is greatly welcomed compared to what Windows comes with.",
@@ -1128,7 +1221,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Supplied software: The software that comes with this machine is greatly welcomed compared to what Windows comes with.",
@@ -1141,7 +1235,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "My power supply cord developed exposed wires within the first year of ownership, so it was covered by the Applecare warranty plan.",
@@ -1154,7 +1249,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "My power supply cord developed exposed wires within the first year of ownership, so it was covered by the Applecare warranty plan.",
@@ -1165,7 +1261,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "I love windows 7 but i can't give Toshiba any credit for that, unless y'all get serious about ergonomics and making required connections less obtrusive i will be looking to different manufacturer next time.",
@@ -1178,7 +1275,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I love windows 7 but i can't give Toshiba any credit for that, unless y'all get serious about ergonomics and making required connections less obtrusive i will be looking to different manufacturer next time.",
@@ -1191,7 +1289,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I love windows 7 but i can't give Toshiba any credit for that, unless y'all get serious about ergonomics and making required connections less obtrusive i will be looking to different manufacturer next time.",
@@ -1205,7 +1304,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "and they replaced the awesome ergonomic small lightweight power supply with a power supply that weighed more than the machine itself.",
@@ -1222,7 +1322,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "and they replaced the awesome ergonomic small lightweight power supply with a power supply that weighed more than the machine itself.",
@@ -1235,20 +1336,23 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Battery life could be better but overall for the price and Toshiba's reputation for laptops it's great!",
       "term": "Battery life",
       "gold": "negative",
       "opinion_words": [
-        "better"
+        "better",
+        "overall"
       ],
       "sentence_label": "positive",
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Battery life could be better but overall for the price and Toshiba's reputation for laptops it's great!",
@@ -1259,7 +1363,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The neat and organized icon list is a welcome change from cluttered and confusing desktop icons.",
@@ -1273,20 +1378,23 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The neat and organized icon list is a welcome change from cluttered and confusing desktop icons.",
       "term": "desktop icons",
       "gold": "negative",
       "opinion_words": [
-        "cluttered"
+        "cluttered",
+        "confusing"
       ],
       "sentence_label": "positive",
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "while the keyboard itself is alright, the plate around it is cheap plastic and makes a hollow sound when using the mouse command buttons.",
@@ -1299,7 +1407,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "while the keyboard itself is alright, the plate around it is cheap plastic and makes a hollow sound when using the mouse command buttons.",
@@ -1313,7 +1422,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "while the keyboard itself is alright, the plate around it is cheap plastic and makes a hollow sound when using the mouse command buttons.",
@@ -1327,7 +1437,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Sure, the initial out of pocket expense is greater, but that should not dissuade anyone from the fact that these machines run like none other on the planet, and when I factor in all the money in that I wasted on Geek Squad and the latest patches to de-corrupt my infested PCs, it probably comes out about even anyhow.",
@@ -1338,7 +1449,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Sure, the initial out of pocket expense is greater, but that should not dissuade anyone from the fact that these machines run like none other on the planet, and when I factor in all the money in that I wasted on Geek Squad and the latest patches to de-corrupt my infested PCs, it probably comes out about even anyhow.",
@@ -1349,7 +1461,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Only other thing is that if you are using this for document creation Apple doesnt provide any kind of word processor (such as works for windows), but iwork is cheap compared to office.",
@@ -1362,7 +1475,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Only other thing is that if you are using this for document creation Apple doesnt provide any kind of word processor (such as works for windows), but iwork is cheap compared to office.",
@@ -1375,7 +1489,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Only other thing is that if you are using this for document creation Apple doesnt provide any kind of word processor (such as works for windows), but iwork is cheap compared to office.",
@@ -1386,7 +1501,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Overall : Poor, Features: Average, Performance: Poor, Battery Life: Excellent, Price-Value: Poor",
@@ -1397,7 +1513,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Overall : Poor, Features: Average, Performance: Poor, Battery Life: Excellent, Price-Value: Poor",
@@ -1408,7 +1525,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Overall : Poor, Features: Average, Performance: Poor, Battery Life: Excellent, Price-Value: Poor",
@@ -1419,7 +1537,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Overall : Poor, Features: Average, Performance: Poor, Battery Life: Excellent, Price-Value: Poor",
@@ -1430,7 +1549,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": ", Applications respond immediately (not like the tired MS applications).",
@@ -1444,7 +1564,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": ", Applications respond immediately (not like the tired MS applications).",
@@ -1459,7 +1580,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Looks nice, but has a horribly cheap feel.",
@@ -1474,7 +1596,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Looks nice, but has a horribly cheap feel.",
@@ -1485,7 +1608,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I have other computers that get strong signals that don't drop in places that this \"net\"book loses its signal.",
@@ -1499,7 +1623,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I have other computers that get strong signals that don't drop in places that this \"net\"book loses its signal.",
@@ -1512,7 +1637,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Also, one of the users mentioned how the edges on the macbook is sharp, if you have money to spend on one of the incase shells, it doesn't seem to be a problem.",
@@ -1526,7 +1652,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Also, one of the users mentioned how the edges on the macbook is sharp, if you have money to spend on one of the incase shells, it doesn't seem to be a problem.",
@@ -1537,7 +1664,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Strengths:Well-shaped Weaknesses:A bad videocard!",
@@ -1550,7 +1678,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Strengths:Well-shaped Weaknesses:A bad videocard!",
@@ -1561,7 +1690,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "I love this program, it is superior to windows movie maker.",
@@ -1574,7 +1704,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I love this program, it is superior to windows movie maker.",
@@ -1587,7 +1718,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     }
   ]
 }

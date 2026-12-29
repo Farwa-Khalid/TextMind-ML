@@ -9,3 +9,4 @@ httpx
 shap
 spacy
 emoji
+vaderSentiment==3.3.2

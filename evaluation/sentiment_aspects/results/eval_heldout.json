@@ -19,7 +19,11 @@
       },
       "ours_fallback": {
         "accuracy": 0.7551,
-        "macro_f1": 0.755
+        "macro_f1": 0.7542
+      },
+      "ours_opinion": {
+        "accuracy": 0.7347,
+        "macro_f1": 0.7307
       }
     },
     "mixed_sentences": {
@@ -41,7 +45,11 @@
       },
       "ours_fallback": {
         "accuracy": 0.7551,
-        "macro_f1": 0.755
+        "macro_f1": 0.7542
+      },
+      "ours_opinion": {
+        "accuracy": 0.7347,
+        "macro_f1": 0.7307
       }
     },
     "opinion_link_coverage": 0.755
@@ -60,7 +68,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Unlike other places in NYC where the sandwiches you want only come as a triple-decker, here you can get what you want in a reasonably-sized portion (and price).",
@@ -71,7 +80,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Unlike other places in NYC where the sandwiches you want only come as a triple-decker, here you can get what you want in a reasonably-sized portion (and price).",
@@ -87,7 +97,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Staffs are not that friendly, but the taste covers all.",
@@ -102,7 +113,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Staffs are not that friendly, but the taste covers all.",
@@ -115,7 +127,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "While the room is not particularly comfortable, once you're seated you'll forget about everything except what's on your plate.",
@@ -130,7 +143,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "While the room is not particularly comfortable, once you're seated you'll forget about everything except what's on your plate.",
@@ -141,7 +155,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The ambiance is minimal the food is not phenomenal, but some dishes are quite good, such as the eggplant parmesan, veal in carozza chicken saltimbocca.",
@@ -154,7 +169,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The ambiance is minimal the food is not phenomenal, but some dishes are quite good, such as the eggplant parmesan, veal in carozza chicken saltimbocca.",
@@ -168,7 +184,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The ambiance is minimal the food is not phenomenal, but some dishes are quite good, such as the eggplant parmesan, veal in carozza chicken saltimbocca.",
@@ -182,7 +199,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The ambiance is minimal the food is not phenomenal, but some dishes are quite good, such as the eggplant parmesan, veal in carozza chicken saltimbocca.",
@@ -193,7 +211,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The ambiance is minimal the food is not phenomenal, but some dishes are quite good, such as the eggplant parmesan, veal in carozza chicken saltimbocca.",
@@ -204,7 +223,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Service was slow, but the people were friendly.",
@@ -217,7 +237,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Service was slow, but the people were friendly.",
@@ -230,7 +251,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I like the somosas, chai, and the chole, but the dhosas and dhal were kinda dissapointing.",
@@ -243,7 +265,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I like the somosas, chai, and the chole, but the dhosas and dhal were kinda dissapointing.",
@@ -254,7 +277,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "I like the somosas, chai, and the chole, but the dhosas and dhal were kinda dissapointing.",
@@ -265,7 +289,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "I like the somosas, chai, and the chole, but the dhosas and dhal were kinda dissapointing.",
@@ -279,7 +304,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "I like the somosas, chai, and the chole, but the dhosas and dhal were kinda dissapointing.",
@@ -293,7 +319,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The place is small and intimate and you may feel a little crowded, but the service is excellent and it's great for friends out, a romantic date, or a special occassion.",
@@ -306,20 +333,23 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The place is small and intimate and you may feel a little crowded, but the service is excellent and it's great for friends out, a romantic date, or a special occassion.",
       "term": "place",
       "gold": "negative",
       "opinion_words": [
-        "small"
+        "small",
+        "intimate"
       ],
       "sentence_label": "positive",
       "own_shap": "negative",
       "window_shap": "positive",
-      "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_linked": "positive",
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Good atmosphere, combination of all the hottest music dress code is relatively strict except on Fridays.",
@@ -334,7 +364,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Good atmosphere, combination of all the hottest music dress code is relatively strict except on Fridays.",
@@ -345,7 +376,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Good atmosphere, combination of all the hottest music dress code is relatively strict except on Fridays.",
@@ -358,7 +390,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The cafe itself was really nice with comfortable outdoor chairs and tables, but the service could have been better.",
@@ -372,7 +405,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The cafe itself was really nice with comfortable outdoor chairs and tables, but the service could have been better.",
@@ -385,7 +419,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The cafe itself was really nice with comfortable outdoor chairs and tables, but the service could have been better.",
@@ -396,7 +431,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "The cafe itself was really nice with comfortable outdoor chairs and tables, but the service could have been better.",
@@ -409,7 +445,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Plus, when our entrees were held up in the kitchen on a busy Saturday night, the owner sent over complimentary summer rolls to hold us over!",
@@ -423,7 +460,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Plus, when our entrees were held up in the kitchen on a busy Saturday night, the owner sent over complimentary summer rolls to hold us over!",
@@ -437,7 +475,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Plus, when our entrees were held up in the kitchen on a busy Saturday night, the owner sent over complimentary summer rolls to hold us over!",
@@ -450,7 +489,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The drinks are a saving grace, but service staff, please, get over yourselves.",
@@ -464,7 +504,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "The drinks are a saving grace, but service staff, please, get over yourselves.",
@@ -477,7 +518,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Good, because hey, it's more food, but bad because dim sum is supposed to be smaller portions so you can try out more dishes and smaller so that each dish is cheap.",
@@ -490,7 +532,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Good, because hey, it's more food, but bad because dim sum is supposed to be smaller portions so you can try out more dishes and smaller so that each dish is cheap.",
@@ -503,7 +546,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Good, because hey, it's more food, but bad because dim sum is supposed to be smaller portions so you can try out more dishes and smaller so that each dish is cheap.",
@@ -516,7 +560,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "While most people can attest to spending over $50 on drinks in New York bars and hardly feeling a thing, the drinks here are plentiful and unique.",
@@ -529,7 +574,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "While most people can attest to spending over $50 on drinks in New York bars and hardly feeling a thing, the drinks here are plentiful and unique.",
@@ -542,20 +588,23 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "While most people can attest to spending over $50 on drinks in New York bars and hardly feeling a thing, the drinks here are plentiful and unique.",
       "term": "drinks",
       "gold": "positive",
       "opinion_words": [
-        "plentiful"
+        "plentiful",
+        "unique"
       ],
       "sentence_label": "positive",
       "own_shap": "negative",
       "window_shap": "negative",
-      "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_linked": "positive",
+      "ours_fallback": "positive",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "If you are someone who appreciates simplicity, elegance, and wonderfully presented and tasting seafood and vegetables regardless of portion size, Kai is your place.",
@@ -566,7 +615,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "If you are someone who appreciates simplicity, elegance, and wonderfully presented and tasting seafood and vegetables regardless of portion size, Kai is your place.",
@@ -577,7 +627,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "If you are someone who appreciates simplicity, elegance, and wonderfully presented and tasting seafood and vegetables regardless of portion size, Kai is your place.",
@@ -588,7 +639,8 @@
       "own_shap": "negative",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Traditional French decour was pleasant though the hall was rather noisy - the restaurant was full and we had to raise our voices to be able to maintain a conversation.",
@@ -601,7 +653,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "Traditional French decour was pleasant though the hall was rather noisy - the restaurant was full and we had to raise our voices to be able to maintain a conversation.",
@@ -615,7 +668,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Don't dine at Tamarind for the vegetarian dishes, they are simply not up to par with the non-veg selections.",
@@ -629,7 +683,8 @@
       "own_shap": "positive",
       "window_shap": "negative",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "negative"
     },
     {
       "sentence": "Don't dine at Tamarind for the vegetarian dishes, they are simply not up to par with the non-veg selections.",
@@ -640,7 +695,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "However, if you want great food at a great price and don't mind the decor, you can't beat this place.",
@@ -654,7 +710,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "However, if you want great food at a great price and don't mind the decor, you can't beat this place.",
@@ -668,7 +725,8 @@
       "own_shap": "negative",
       "window_shap": "positive",
       "ours_linked": "negative",
-      "ours_fallback": "negative"
+      "ours_fallback": "negative",
+      "ours_opinion": "positive"
     },
     {
       "sentence": "However, if you want great food at a great price and don't mind the decor, you can't beat this place.",
@@ -682,7 +740,8 @@
       "own_shap": "positive",
       "window_shap": "positive",
       "ours_linked": "positive",
-      "ours_fallback": "positive"
+      "ours_fallback": "positive",
+      "ours_opinion": "positive"
     }
   ]
 }

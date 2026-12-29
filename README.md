@@ -16,7 +16,7 @@ TextMind ML builds on pretrained transformer models in two ways:
 | Module | Pretrained model | Gap | Our contribution |
 | --- | --- | --- | --- |
 | **Emotion** | `SamLowe/roberta-base-go_emotions` | Slang and emojis change meaning with context | A context layer that works out the likely meaning and adds it to the text before classification |
-| **Sentiment** | `distilbert-base-uncased-finetuned-sst-2-english` | One label per text hides mixed opinions | Aspect-level explanations that combine SHAP values with grammar analysis |
+| **Sentiment** | `distilbert-base-uncased-finetuned-sst-2-english` | One label per text hides mixed opinions | Aspect-level explanations that combine SHAP values with grammar analysis, and mixed-sentiment detection |
 | **Toxicity** | Detoxify (`original`) | Toxicity scores say nothing about sarcasm | A second irony model whose result is returned with the toxicity scores |
 | **Neuroticism** | MPNet sentence embeddings | A general embedding model does not predict neuroticism | A fine-tuned embedder with a trained Logistic Regression classifier |
 
@@ -89,13 +89,42 @@ For *"Service was slow, but the people were friendly."*, the base model returns 
 How `explain_sentiment()` works:
 
 1. **SHAP** measures how strongly each word pushes the model towards positive or negative.
-2. **spaCy** finds the nouns and links each one to its opinion words using grammar, including modifiers and negation.
+2. **spaCy** finds the nouns and links each one to its opinion words using grammar, including modifiers, negation, and words joined by "and" or "but".
 3. **Aggregation** adds up the SHAP values for each aspect. An opinion word shared by several aspects is split between them.
-4. **Summary** gives each aspect's polarity, whether the text is mixed, and which aspect had the strongest influence.
+4. **Mixed-sentiment detection** decides whether the text holds opposite opinions (see below).
+5. **Summary** gives the sentence label (`POSITIVE`, `NEGATIVE` or `MIXED`), each aspect's polarity, the opinion words on each side, and why the model's single label leans the way it does.
+
+### Mixed sentiment
+
+A single opinion target can hold two opposite opinions. For *"The seminar was disappointing but helpful."* the base model returns **positive (99%)**, and SHAP gives "disappointing" almost no weight, because in context the model has already absorbed it into a positive reading. So the mixed opinion cannot be read off the model or off SHAP alone.
+
+Our layer checks the sentence in three ways, using the same pretrained model:
+
+| Check | What it looks at |
+| --- | --- |
+| Contrast clauses | Splits the text at "but", "however", "yet", "although", "though", "while" or "whereas", and classifies each side on its own |
+| Opinion words | Finds opinion words, including negations like "not helpful", and classifies each one on its own. Only counted when a contrast word is present |
+| Aspects | Two aspects whose SHAP evidence points opposite ways, as before |
+
+The text is **mixed** if any check finds opposite sides. Opinion words are identified with the Hu & Liu opinion lexicon[^huliu] and the VADER lexicon[^vader], plus 9 common review words missing from both. These lists only decide *whether* a word is an opinion word. Its polarity always comes from the model.
+
+**Example output** for *"The seminar was disappointing but helpful."*:
+
+| Field | Value |
+| --- | --- |
+| `sentence_label` | `MIXED` |
+| `overall_label` | `POSITIVE` (model, 99%) |
+| `aspects` | seminar: **mixed** (disappointing: negative, helpful: positive) |
+| `summary` | Mixed sentiment. Positive: 'helpful'. Negative: 'disappointing'. The overall label leans POSITIVE because the part after 'but' usually carries more weight, and it is positive. |
+
+This also works without a noun (*"It was disappointing but helpful."*) and without punctuation.
+
+[^huliu]: Minqing Hu and Bing Liu. "Mining and Summarizing Customer Reviews." KDD-2004. Stored unchanged in `sentiment_module/lexicons/`.
+[^vader]: C.J. Hutto and Eric Gilbert. "VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text." ICWSM-2014. Loaded from the `vaderSentiment` package.
 
 ### Evaluation
 
-We tested on SemEval-2014 Task 4 sentences containing **both** positive and negative aspects, the hardest case for a single-label model. Values are accuracy:
+**Aspect polarity.** We tested on SemEval-2014 Task 4 sentences containing **both** positive and negative aspects, the hardest case for a single-label model. Values are accuracy:
 
 | Method | Restaurants, development (269 aspects) | Restaurants, held-out (49 aspects) | Laptops (120 aspects) |
 | --- | --- | --- | --- |
@@ -103,13 +132,31 @@ We tested on SemEval-2014 Task 4 sentences containing **both** positive and nega
 | SHAP on the aspect word | 0.673 | 0.653 | 0.500 |
 | SHAP in a ±3 word window | 0.770 | 0.735 | 0.608 |
 | **Ours: linked opinion words** | **0.822** | 0.714 | 0.575 |
-| **Ours: linked, with window fallback** | 0.818 | **0.755** | **0.608** |
+| **Ours: linked, with window fallback** | 0.818 | **0.755** | 0.608 |
+| Opinion words classified on their own | 0.781 | 0.735 | **0.625** |
 
 * On restaurant reviews, the fallback version beats the sentence label by 29 points in development and 22 points on held-out data. Both gains are significant (95% bootstrap intervals exclude zero).
 * Its lead over the simple window is significant on the development set only. The held-out set is small.
 * On laptop reviews, no gain is significant, so the method does not yet transfer well to a new domain.
+* Classifying opinion words on their own scored lower on the development set, so aspect polarity still comes from SHAP. Opinion words are used to detect and explain mixed sentiment.
 
 `explain_sentiment()` uses the linked version and skips nouns with no linked opinion word. The fallback exists only in the evaluation script.
+
+**Mixed-sentiment detection.** A SemEval sentence counts as mixed when its aspects include both positive and negative, or an aspect marked *conflict* (SemEval's label for one aspect with both opinions). The design was chosen on the development split only.
+
+| Detector | Restaurants, development (1,724 sentences, 167 mixed) | Restaurants, held-out (297 sentences, 31 mixed) | Laptops (1,488 sentences, 92 mixed) |
+| --- | --- | --- | --- |
+| Base model alone | never mixed | never mixed | never mixed |
+| Contrast word present | P 0.360, R 0.707, F1 0.477 | P 0.355, R 0.710, F1 0.473 | P 0.239, R 0.587, F1 0.340 |
+| Opinion words disagree (alone) | P 0.255, R 0.443, F1 0.324 | P 0.244, R 0.355, F1 0.289 | P 0.104, R 0.293, F1 0.154 |
+| **Ours** | **P 0.472**, R 0.557, **F1 0.511** | **P 0.471**, R 0.516, **F1 0.492** | **P 0.339**, R 0.402, **F1 0.368** |
+
+P = precision, R = recall. The "Ours" row is the full check except the SHAP aspect rule, which is too slow to run on every sentence.
+
+* The base model gives one label, so it can never report mixed sentiment.
+* Our F1 is **not significantly different** from the simple contrast-word rule on any split. Our precision is significantly higher on all three splits (95% bootstrap intervals exclude zero), so it raises fewer false alarms. Unlike the contrast-word rule, it also says which words are positive and which are negative.
+* Opinion words on their own raise many false alarms. Words like "cheap" change meaning with context, so they are only counted when a contrast word confirms them.
+* On the mixed sentences that have SHAP values, the full `explain_sentiment()` finds **79%** (development), **76%** (held-out) and **67%** (laptops), up from 70%, 59% and 49% with the earlier aspect-only rule.
 
 ---
 
@@ -166,7 +213,8 @@ TextMind-ML/
 ├── emotion_module/
 │   └── emotion_model.py          # detect_emotions()
 ├── sentiment_module/
-│   └── sentiment_model.py        # detect_sentiment(), explain_sentiment()
+│   ├── sentiment_model.py        # detect_sentiment(), explain_sentiment()
+│   └── lexicons/                 # Opinion word lists (Hu & Liu, extra review words)
 ├── toxicity_module/
 │   └── toxicity_model.py         # detect_toxicity()
 ├── neuroticism_module/
@@ -188,10 +236,11 @@ TextMind-ML/
 │   │   ├── data/                 # evaluation_dataset.jsonl, 200 labelled examples
 │   │   └── results/              # Saved CSV results
 │   └── sentiment_aspects/
-│       ├── evaluate_aspects.py   # SemEval evaluation
+│       ├── evaluate_aspects.py   # SemEval aspect evaluation
+│       ├── evaluate_mixed.py     # SemEval mixed-sentiment evaluation
 │       ├── analyze_results.py    # Confidence intervals and error analysis
 │       ├── data/                 # SemEval-2014 XML files
-│       └── results/              # Saved eval_*.json results
+│       └── results/              # Saved eval_*.json and mixed_*.json results
 ├── tests/
 │   ├── modules/                  # Emotion, sentiment, toxicity, neuroticism
 │   └── shared_utils/             # Preprocessing, slang, emoji, context, enrichment
@@ -306,6 +355,9 @@ python -m evaluation.emotion.evaluate_emotion
 # Sentiment: confidence intervals from saved results
 python -m evaluation.sentiment_aspects.analyze_results evaluation/sentiment_aspects/results/eval_heldout.json
 
+# Sentiment: mixed-sentiment detection (fast, no SHAP)
+python -m evaluation.sentiment_aspects.evaluate_mixed --data evaluation/sentiment_aspects/data/Restaurants_Train_v2.xml --split heldout
+
 # Sentiment: full run on mixed-opinion sentences (SHAP is slow)
 python -m evaluation.sentiment_aspects.evaluate_aspects --data evaluation/sentiment_aspects/data/Restaurants_Train_v2.xml --mixed_only --limit 100 --out my_results.json
 ```
@@ -320,6 +372,9 @@ python -m tests.shared_utils.test_mapping_validation
 python -m tests.shared_utils.test_compact_enrichment
 python -m tests.shared_utils.test_context_processor
 
+# Sentiment: mixed-sentiment detection
+python -m tests.modules.test_sentiment_mixed
+
 # Neuroticism (needs the embedder)
 python -m tests.modules.test_neuroticism
 ```
@@ -332,6 +387,8 @@ python -m tests.modules.test_neuroticism
 
 * Context rules are written by hand, so new slang needs new rules.
 * Sentiment has no neutral class at the text level.
+* Mixed-sentiment detection relies on contrast words. Two opposite opinions with no "but", "although" or similar are only found when they belong to different aspects.
+* Opinion words are classified out of context, so words like "cheap" or "small" can get the wrong polarity.
 * Aspect detection depends on spaCy's grammar parsing and can miss unusual sentences.
 * All modules are designed for English text.
 * Pretrained models can carry bias from their training data. A person should review toxicity results before acting on them.

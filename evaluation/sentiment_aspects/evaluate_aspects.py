@@ -10,6 +10,8 @@ Methods compared
   3. window_shap     : sum of SHAP values within +/-3 tokens of the aspect
   4. ours_linked     : own + SHAP of dependency-linked opinion words (your method)
   5. ours_fallback   : ours_linked, falling back to window_shap if no opinion word found
+  6. ours_opinion    : linked opinion words scored on their own by the same model,
+                       falling back to window_shap if the aspect has none
 
 Run (from the project root):
   python -m evaluation.sentiment_aspects.evaluate_aspects \
@@ -24,7 +26,7 @@ from collections import Counter
 
 from sklearn.metrics import accuracy_score, f1_score
 
-from sentiment_module.sentiment_model import _get_nlp, _word_attributions, _opinion_tokens
+from sentiment_module.sentiment_model import _get_nlp, _word_attributions, _opinion_tokens, _opinion_units
 from sentiment_module.sentiment_model import detect_sentiment
 
 EVAL_DIR = Path(__file__).resolve().parent
@@ -94,7 +96,7 @@ def main():
     cache = load_cache(args.cache)
     
 
-    methods = ["sentence_label", "own_shap", "window_shap", "ours_linked", "ours_fallback"]
+    methods = ["sentence_label", "own_shap", "window_shap", "ours_linked", "ours_fallback", "ours_opinion"]
     gold, preds, mixed_flags, details = [], {m: [] for m in methods}, [], []
     linked_found = 0
 
@@ -122,6 +124,8 @@ def main():
             opinion = {x.i for x in _opinion_tokens(span_head(span))} - own_idx
             prepared.append((t, span, own_idx, opinion))
 
+        units = {u["index"]: u for u in _opinion_units(doc)}
+
         usage = Counter()
         for _, _, _, opinion in prepared:
             usage.update(opinion)
@@ -133,6 +137,8 @@ def main():
             linked = own + sum(scores[i] / usage[i] for i in opinion)
             if opinion:
                 linked_found += 1
+            own_units = [units[i] for i in opinion | own_idx if i in units]
+            unit_score = sum(u["sign"] * u["confidence"] for u in own_units)
 
             p = {
                 "sentence_label": sent_label,
@@ -140,6 +146,7 @@ def main():
                 "window_shap": to_label(window),
                 "ours_linked": to_label(linked),
                 "ours_fallback": to_label(linked if opinion else window),
+                "ours_opinion": to_label(unit_score) if own_units and unit_score else to_label(window),
             }
             gold.append(t["polarity"])
             mixed_flags.append(is_mixed)
