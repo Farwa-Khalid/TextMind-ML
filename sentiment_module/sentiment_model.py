@@ -316,6 +316,28 @@ def _mixed_signals(doc, units):
     return contrast, clause_mixed, units_mixed
 
 
+def quick_mixed(text, label=None):
+    """Fast mixed-sentiment check for the main result card (no SHAP).
+
+    This is the 'ours' detector evaluated in evaluation/sentiment_aspects/evaluate_mixed.py.
+    explain_sentiment() can find a few more mixed sentences because it also uses
+    SHAP aspect polarity, so the two can disagree on rare cases."""
+    doc = _get_nlp()(text)
+    units = _opinion_units(doc)
+    contrast, clause_mixed, units_mixed = _mixed_signals(doc, units)
+    is_mixed = clause_mixed or units_mixed
+    if label is None:
+        label = detect_sentiment(text)["predictions"][0]["label"]
+    return {
+        "is_mixed": is_mixed,
+        "sentence_label": "MIXED" if is_mixed else label,
+        "positive": [u["phrase"] for u in units if u["sign"] > 0] if is_mixed else [],
+        "negative": [u["phrase"] for u in units if u["sign"] < 0] if is_mixed else [],
+        "contrast": None if not contrast else {
+            "word": contrast["word"], "clauses": contrast["clauses"]},
+    }
+
+
 # ---------- Step 4 & 5: main function ----------
 
 def explain_sentiment(text, neutral_threshold=0.03):

@@ -119,6 +119,8 @@ The text is **mixed** if any check finds opposite sides. Opinion words are ident
 
 This also works without a noun (*"It was disappointing but helpful."*) and without punctuation.
 
+**Fast check on every analysis.** The first two checks need no SHAP, so `/api/analyze/sentiment` runs them on every request (about 0.1–0.2 s) and adds `is_mixed`, `sentence_label`, `positive`, `negative` and `contrast` to its response. The app's main result card can then show MIXED without waiting for an explanation. This fast check is the detector reported as "Ours" in the mixed-detection table below. The full explanation can find a few more mixed sentences, because it also uses the aspect check.
+
 [^huliu]: Minqing Hu and Bing Liu. "Mining and Summarizing Customer Reviews." KDD-2004. Stored unchanged in `sentiment_module/lexicons/`.
 [^vader]: C.J. Hutto and Eric Gilbert. "VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text." ICWSM-2014. Loaded from the `vaderSentiment` package.
 
@@ -337,7 +339,7 @@ Each endpoint accepts a `POST` request with `{"text": "..."}`:
 | --- | --- |
 | `/api/analyze` | Neuroticism prediction |
 | `/api/analyze/emotion` | Top 3 emotions and the context used |
-| `/api/analyze/sentiment` | Positive or negative label with score |
+| `/api/analyze/sentiment` | Positive or negative label with score, plus the fast mixed-sentiment check |
 | `/api/analyze/toxicity` | Toxicity scores and sarcasm signal |
 | `/api/explain/sentiment` | Aspect-level sentiment explanation |
 | `/api/explain/emotion`, `/api/explain/toxicity` | Word-level explanation |

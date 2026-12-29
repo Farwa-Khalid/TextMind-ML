@@ -1,4 +1,4 @@
-from sentiment_module.sentiment_model import explain_sentiment
+from sentiment_module.sentiment_model import explain_sentiment, quick_mixed
 
 
 # ==========================================
@@ -28,6 +28,8 @@ for text, leaning in mixed_cases:
     polarities = {o["polarity"] for o in result["opinions"]}
     assert polarities == {"positive", "negative"}, text
     assert "All opinion words agree" not in result["summary"], text
+    # the fast check used by the main result card agrees
+    assert quick_mixed(text)["sentence_label"] == "MIXED", text
 
 
 # the seminar itself is a mixed aspect, with both words as its evidence
@@ -55,6 +57,7 @@ for text, label in not_mixed_cases:
 
     assert not result["is_mixed"], text
     assert result["sentence_label"] == label, text
+    assert quick_mixed(text)["sentence_label"] == label, text
 
 
 print("\nPASS: mixed sentiment is detected and explained as expected.")
