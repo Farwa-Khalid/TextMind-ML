@@ -158,7 +158,7 @@ P = precision, R = recall. The "Ours" row is the full check except the SHAP aspe
 * The base model gives one label, so it can never report mixed sentiment.
 * Our F1 is **not significantly different** from the simple contrast-word rule on any split. Our precision is significantly higher on all three splits (95% bootstrap intervals exclude zero), so it raises fewer false alarms. Unlike the contrast-word rule, it also says which words are positive and which are negative.
 * Opinion words on their own raise many false alarms. Words like "cheap" change meaning with context, so they are only counted when a contrast word confirms them.
-* On the mixed sentences that have SHAP values, the full `explain_sentiment()` finds **79%** (development), **76%** (held-out) and **67%** (laptops), up from 70%, 59% and 49% with the earlier aspect-only rule.
+* On the mixed sentences that have SHAP values, the full `explain_sentiment()` finds **79%** (development, 79 of 100), **76%** (held-out, 13 of 17) and **67%** (laptops, 33 of 49), up from 70%, 59% and 49% with the earlier aspect-only rule. The held-out sample is very small.
 
 ---
 
@@ -215,7 +215,7 @@ TextMind-ML/
 ├── emotion_module/
 │   └── emotion_model.py          # detect_emotions()
 ├── sentiment_module/
-│   ├── sentiment_model.py        # detect_sentiment(), explain_sentiment()
+│   ├── sentiment_model.py        # detect_sentiment(), quick_mixed(), explain_sentiment()
 │   └── lexicons/                 # Opinion word lists (Hu & Liu, extra review words)
 ├── toxicity_module/
 │   └── toxicity_model.py         # detect_toxicity()
@@ -311,14 +311,15 @@ Run from the project root and pass in the raw text:
 
 ```python
 from emotion_module.emotion_model import detect_emotions
-from sentiment_module.sentiment_model import detect_sentiment, explain_sentiment
+from sentiment_module.sentiment_model import detect_sentiment, quick_mixed, explain_sentiment
 from toxicity_module.toxicity_model import detect_toxicity
 from neuroticism_module.neuroticism_model import predict_neuroticism   # needs the embedder
 from explainability import explain
 
 detect_emotions("Bro, that exam cooked me 💀😭")
 detect_sentiment("Service was slow, but the people were friendly.")
-explain_sentiment("Service was slow, but the people were friendly.")
+quick_mixed("Service was slow, but the people were friendly.")         # fast mixed check
+explain_sentiment("Service was slow, but the people were friendly.")   # full explanation
 detect_toxicity("Wow, what a genius idea.")
 predict_neuroticism("I keep worrying about everything that could go wrong.")
 
